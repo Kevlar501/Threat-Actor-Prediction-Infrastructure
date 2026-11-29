@@ -213,15 +213,22 @@ def main():
     pd.concat(all_folds).to_csv(RESULTS / "fold_results.csv", index=False)
     oof_df.to_csv(RESULTS / "oof_predictions.csv", index=False)
 
-    # Final model: best non-baseline model type, hyperparameters re-selected on all data
-    best_name = summary_df[~summary_df["model"].isin(BASELINES)].iloc[0]["model"]
+    # Final model: one-standard-error rule. Among non-baseline models whose mean
+    # macro-F1 is within one std of the best, pick the most interpretable.
+    INTERPRETABILITY = ["logistic_regression", "bernoulli_nb", "random_forest"]
+    cands = summary_df[~summary_df["model"].isin(BASELINES)]
+    top = cands.iloc[0]
+    within = cands[cands["macro_f1_mean"] >= top["macro_f1_mean"] - top["macro_f1_std"]]
+    best_name = next(m for m in INTERPRETABILITY if m in set(within["model"]))
+    print(f"\nWithin one std of best ({top['model']}): {sorted(within['model'])}; selected {best_name}")
+
     est, grid = specs[best_name]
     with mlflow.start_run(run_name=f"final_{best_name}"):
         mlflow.set_tags(compute_tags())
         search = make_search(est, grid)
         t0 = time.perf_counter()
         search.fit(X, y)
-        mlflow.log_params({"model": best_name, **search.best_params_})
+        mlflow.log_params({"model": best_name, "selection_rule": "one-std-error, most interpretable", **search.best_params_})
         mlflow.log_metrics({"refit_seconds": time.perf_counter() - t0,
                             "inner_cv_macro_f1": search.best_score_})
         joblib.dump(search.best_estimator_, RESULTS / "final_model.joblib")
