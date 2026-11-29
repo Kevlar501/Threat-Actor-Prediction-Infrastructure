@@ -1,5 +1,5 @@
-"""Milestone 2 EDA.
-Reads data/features/features.csv and data/processed/actors.csv,
+"""EDA for the raw feature table (all actors) and the final modelling table.
+Reads data/features/features.csv, data/processed/actors.csv and data/features/model_table.csv,
 prints summary statistics, and saves figures to figures/.
 Run: python eda.py
 """
@@ -95,5 +95,43 @@ ax.set_ylabel("Number of techniques")
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, "03_technique_prevalence.png"), dpi=150)
 plt.close(fig)
+
+# ---- Modelling table (output of prepare_dataset.py) ----
+MODEL = os.path.join("data", "features", "model_table.csv")
+if not os.path.exists(MODEL):
+    print("\nmodel_table.csv not found; run prepare_dataset.py to include the modelling-table EDA.")
+else:
+    m = pd.read_csv(MODEL)
+    m_tech = [c for c in m.columns if c.startswith("attack-pattern--")]
+    m["n_techniques"] = m[m_tech].sum(axis=1)
+    order = ["Nation-State", "Cybercriminal", "Other/Unknown"]
+    m_counts = m["target_category"].value_counts().reindex(order)
+    print("\n=== Modelling table (3 classes) ===")
+    print(m_counts.to_string())
+    print(f"Majority-class accuracy: {m_counts.max() / len(m):.3f}")
+    print("\nTechniques per actor by class:")
+    print(m.groupby("target_category")["n_techniques"].describe().round(1).reindex(order).to_string())
+    print(f"Techniques used by >=2 modelling actors: {int((m[m_tech].sum() >= 2).sum())} of {len(m_tech)}")
+
+    fig, ax = plt.subplots(figsize=(7, 4))
+    m_counts.plot(kind="bar", ax=ax)
+    for i, v in enumerate(m_counts.values):
+        ax.text(i, v, str(v), ha="center", va="bottom")
+    ax.set_title("Tier 1 class balance (modelling table, 3 classes)")
+    ax.set_xlabel("Tier 1 category")
+    ax.set_ylabel("Number of actors")
+    plt.xticks(rotation=0)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "04_class_balance_model.png"), dpi=150)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.boxplot([m.loc[m["target_category"] == c, "n_techniques"] for c in order], tick_labels=order)
+    ax.set_title("Documented techniques per actor by class (confound check)")
+    ax.set_xlabel("Tier 1 category")
+    ax.set_ylabel("Number of techniques")
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "05_techniques_by_class.png"), dpi=150)
+    plt.close(fig)
 
 print(f"\nFigures saved to {OUT}/")
