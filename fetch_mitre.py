@@ -1,4 +1,5 @@
 import os
+import sys
 import hashlib
 import urllib.request
 import urllib.error
@@ -27,7 +28,9 @@ def download_file(url, filepath):
         print(f"Downloaded to {filepath}")
     except urllib.error.URLError as e:
         print(f"Error downloading file: {e}")
-        exit(1)
+        if os.path.exists(filepath):
+            os.remove(filepath)
+        sys.exit(1)
 
 def verify_checksum(filepath, expected_checksum):
     """Verify file integrity using SHA-256."""
@@ -82,8 +85,8 @@ def main():
         create_manifest(filepath)
         print("Data acquisition complete and verified.")
     else:
-        print("ERROR: Checksum verification failed. Do not proceed with processing.")
-        exit(1)
+        os.remove(filepath)
+        sys.exit("ERROR: Checksum verification failed. Corrupt file deleted; re-run to download again.")
 
 if __name__ == "__main__":
     main()
