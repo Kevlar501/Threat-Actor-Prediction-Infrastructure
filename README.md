@@ -107,14 +107,17 @@ The processed dataset is small (<1MB), making CSVs the most appropriate format f
 | `group_name` | 1 | string | Metadata | Actor name as published by MITRE (e.g. APT38). | Taken from the STIX bundle. Not a model input. |
 | `group_type` | 1 | string | Metadata | STIX object type. Always `intrusion-set`, so it carries no information. | Taken from the STIX bundle. Not a model input. |
 | `attack-pattern--<uuid>` | 498 | integer (0/1) | Feature | 1 if MITRE records the actor as using this technique, otherwise 0. | Built from actor-to-technique relationships in `relationships.csv`. |
-| `target_category` | 1 | string (categorical) | Target (Tier 1) | Coarse actor category: Nation-State, Cybercriminal, Hacktivist or Other/Unknown. | Looked up from `actor_categories.csv`. **Labels come from the first-pass actor_categories.csv and are still being refined: Nation-State 88, Cybercriminal 43, Hacktivist 2, Other/Unknown 58 (43 labeled Other/Unknown, plus 15 revoked or deprecated groups with no label that default to Other/Unknown).** |
+| `target_category` | 1 | string (categorical) | Target (Tier 1) | Coarse actor category: Nation-State, Cybercriminal, Hacktivist or Other/Unknown. | Looked up from `actor_categories.csv`. **176 active actors labelled: Nation-State 86, Cybercriminal 43, Other/Unknown 45, Hacktivist 2. The 15 revoked or deprecated groups have no label, default to Other/Unknown, and are removed by `prepare_dataset.py`.** |
+
+### Modelling Table (`data/features/model_table.csv`: 172 rows)
+Produced by `prepare_dataset.py` from `features.csv`: active actors only, the 4 actors with no documented techniques removed, Hacktivist merged into Other/Unknown. Same 498 technique columns, plus `attack_id` (e.g. G0007); `group_type` dropped. Classes: Nation-State 85, Other/Unknown 44, Cybercriminal 43.
 
 ### Feature Engineering
 
 - **Technique Flags:** Binary columns for each MITRE technique, named by its STIX ID (e.g., `attack-pattern--72b74d71-8169-42aa-92e0-e7b04b9f5a08`), indicating presence in an actor's behavioral profile.
 - **Labeling:**
-  - **Tier 1 (Coarse):** Single-label classification (Nation-State, Cybercriminal, Hacktivist, Other).
-  - **Tier 2 (Fine):** Multi-class classification of specific actor names.
+  - **Tier 1 (Coarse):** Single-label classification, trained as 3 classes (Nation-State, Cybercriminal, Other/Unknown).
+  - **Tier 2 (Fine):** Specific-actor prediction. **Under review:** each actor appears in only one row, so it cannot be trained as standard classification. Partial-profile matching and campaign-level records are being assessed.
 
 ### Exposure Filtering
 
@@ -134,33 +137,35 @@ Threat actors are classified into four coarse categories:
 3. **Hacktivist**: Actors motivated by political or social ideology.
 4. **Other/Unknown**: Actors with unclear, mixed, or unclassified motivations.
 
+- Hacktivist has only 2 actors, too few for 5-fold stratified cross-validation, so `prepare_dataset.py` merges it into Other/Unknown before modelling.
+
 **Labeling Strategy & Source Independence:**
 
-MITRE ATT&CK does not include a structured motivation field; the framework deliberately omits attacker goals because the same tactics serve many different objectives. Labels were therefore derived primarily from MITRE group `description` text and country attribution, which usually make espionage versus financial motivation explicit.
+MITRE ATT&CK has no structured motivation field, so Tier 1 labels were derived from each group's MITRE `description` text using one written rule:
 
-CrowdStrike's 2026 Global Threat Report is used as an **independent cross-check**, not as the primary label source. Because the technique features that feed the model originate from MITRE, deriving all labels from MITRE alone would create circularity — the ground truth would be wholly internal to the feature-generating source. Consulting a structurally independent authority for ambiguous cases breaks that loop.
+- **Nation-State:** the text states or suspects a link to a government or state sponsor, **or** describes espionage/sabotage against government, diplomatic, defence or critical-infrastructure targets.
+- **Cybercriminal:** a financial motive is stated (theft, ransomware, extortion, BEC) and there is no state link.
+- **Other/Unknown:** everything else (origin only, unclear motive, ideological, corporate espionage).
 
-As a commercial threat-intelligence vendor, CrowdStrike's attributions may reflect a structural bias toward state-linkage, since their business model depends on clients perceiving threats as sophisticated and geopolitically motivated. Where their categorization conflicted with open-source reporting, the more conservative label was applied. Additional non-commercial sources will be incorporated in later iterations to further reduce single-vendor dependency.
+A first draft of the labels was produced with an AI assistant (Claude) from the MITRE text. The 30 labels flagged for review were checked against the MITRE descriptions and resolved by applying the rule (`apply_label_rule.py`): 12 changed category and 18 were confirmed. Because labels and features both come from MITRE, the labels are not independent of the features (see Limitations).
 
 ### Handling Missing Data
 
 To maintain dataset integrity without introducing bias through imputation:
 
-- **Unknown Categories:** Any actor or technique metadata that could not be verified against the chosen source or was missing from the STIX data is explicitly labeled as **"Unknown"** and included in the **"Other"** category.
-- **Rationale:** This approach preserves the original data structure and prevents the model from learning spurious correlations based on assumed or imputed values. It also provides a clear signal to the model that "lack of information" is itself a data point.
+- **No missing values:** the technique columns are complete. A 0 means "not documented by MITRE", not "never used".
+- **Empty profiles:** the 4 actors with no documented techniques are removed by `prepare_dataset.py`, because they give the model nothing to learn from.
 
 ## 5. Data Splitting & Leakage Prevention
 
 ### Splitting Strategy
-
-- **Method:** `StratifiedGroupKFold` (5 splits).
-- **Groups:** `actor_id`.
-- **Rationale:** Prevents "actor-level leakage" where similar actors appear in both train and test sets. Ensures the model generalizes to **unseen** actors.
+- **Method:** `StratifiedKFold` (5 folds, `shuffle=True`, `random_state=42`), stratified by `target_category`, in `split_data.py`. Fold assignments are saved to `data/features/folds.csv` so every model is evaluated on identical folds.
+- **Leakage check:** the script stops with an error if any actor appears in both train and test, or if a class varies by more than 1 actor across folds.
+- **Why not `StratifiedGroupKFold`:** with one row per actor, each actor is already its own group. `StratifiedGroupKFold`'s greedy algorithm produced uneven folds here (Nation-State 13–23 per fold), so exact stratification is used.
 
 ### Preprocessing Pipeline
-
-- All preprocessing (scaling, encoding) is wrapped in a scikit-learn `Pipeline`.
-- **Critical Rule:** No data is fit on the full dataset before splitting. All transformers are fit only on the training fold to prevent data leakage.
+- Features are binary (0/1), so no scaling or encoding is needed.
+- **Critical Rule:** any feature selection (e.g. a minimum-frequency filter) is fitted inside each training fold within a scikit-learn `Pipeline`, never on the full dataset.
 
 ## 6. Reproducibility
 
@@ -170,8 +175,7 @@ To maintain dataset integrity without introducing bias through imputation:
 - **Checksums:** All raw files verified via SHA-256 in `data/raw/MANIFEST.md`. For the enterprise domain: `sha256:dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4`.
 - **Dependencies:** Exact versions pinned in `requirements.txt` (e.g., `scikit-learn==1.7.2`). Developed on Python 3.10.6.
 - **Seeds:** `random_state=42` applied to all splits and model initializations.
-- **Labeling Source:** Primary: MITRE group descriptions and country attribution. Cross-check: CrowdStrike 2026 Global Threat Report. Specific actor-to-category assignments are documented row-by-row in `data/processed/actor_categories.csv`, including a `source_note` column recording the evidence for each decision (the MITRE group ID or description text, and the CrowdStrike page or section where it was consulted).
-- **Nomenclature Mapping:** Because CrowdStrike and MITRE use different group naming conventions (e.g., CrowdStrike's `FANCY BEAR` corresponds to MITRE's `G0007 / APT28`), a `crowdstrike_to_mitre_map.csv` lookup file will resolve labeling sources to STIX actor IDs before merging.
+- **Labeling Source:** MITRE group description text only, under the written rule in Section 4. Each actor's label, attribution status, confidence and evidence are recorded row-by-row in `data/processed/actor_categories.csv` (`source_note` column).
 
 ### Reproducing the environment and data
 
@@ -182,12 +186,12 @@ To maintain dataset integrity without introducing bias through imputation:
 
 - **Single-Source Dependency:** The current model relies exclusively on MITRE ATT&CK data for technique features. It cannot account for temporal patterns (e.g., time of day or seasonality), specific victim organizations, or the nature of compromised data. Later iterations will expand to a multi-source design incorporating incident and victim-context data to address these variables.
 
-- **Label Circularity Risk:** Because coarse-category labels are derived primarily from MITRE group descriptions while technique features also originate from MITRE, ground truth and features share a common source. CrowdStrike's 2026 Global Threat Report is used as an independent cross-check for ambiguous cases to mitigate this, but residual dependence remains. Additional non-commercial labeling sources will be introduced in later iterations to reduce single-vendor influence further.
+- **Label Circularity Risk:** Labels and features both come from MITRE, so the model may partly learn MITRE's descriptive patterns rather than independent ground truth. The EDA shows a related effect: Other/Unknown actors are far less documented (median 9 techniques vs 29 for Nation-State), partly because thinly described actors fall into Other/Unknown under the labelling rule. A technique-count baseline measures how much of the model's performance comes from this. Planned mitigation: cross-check labels against an independent open source (the MISP threat-actor galaxy).
 
-- **Vendor Attribution Bias:** Commercial threat-intelligence vendors have structural incentives to frame adversaries as sophisticated and state-linked. Where CrowdStrike categorizations conflicted with open-source reporting, the more conservative label was applied. This mitigation is partial, not complete, and should be weighed when interpreting category-level results.
+- **Source Attribution Bias:** MITRE's group descriptions cite mainly US government advisories and Western commercial vendors, which have political and commercial incentives to frame adversaries as state-linked. "Stated" therefore means "stated by these sources", not independently confirmed.
 
 - **Exposure Bias in Actor Coverage:** An actor's number of documented technique relationships correlates with media and vendor attention rather than operational capability. Well-reported groups are over-represented in training data; newer, less-publicized, or less-successful actors may be under-represented or excluded entirely by the ≥4 relationship threshold. Reported Tier 2 metrics therefore reflect performance on well-documented actors and should not be read as general attribution accuracy.
 
-- **Class Imbalance in Coarse Categories:** Nation-state and cybercriminal categories are expected to dominate the dataset, while hacktivist groups are sparsely represented in MITRE ATT&CK. Class counts will be reported alongside evaluation metrics; if any category falls below a viable training threshold, it will be consolidated into Other/Unknown rather than trained as a distinct class.
+- **Class Imbalance in Coarse Categories:** Nation-State makes up 49% of the modelling table (85 of 172). Hacktivist (2 actors) was consolidated into Other/Unknown because it was too small for 5-fold stratification. Macro-F1 and per-class precision/recall are used instead of accuracy, with a majority-class baseline (49.4% accuracy) as the minimum to beat.
 
 - **Scalability:** The current CSV-based infrastructure is appropriate for this dataset size but will require a relational database and a name-resolution layer as additional sources are integrated.
