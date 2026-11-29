@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-This project builds a machine learning system to predict the **Threat Actor Category** (e.g., Nation-State, Cybercriminal) and, where data permits, the **Specific Actor** responsible for a cyber event, based on observed attack techniques.
+This project builds a machine learning system to predict the **Threat Actor Category** (e.g., Nation-State, Cybercriminal) and, in a future iteration, the **Specific Actor** responsible for a cyber event, based on observed attack techniques.
 
 - **Data Source:** MITRE ATT&CK STIX Data (Enterprise Domain).
 - **Limitations:** This initial iteration uses a single-source dataset (MITRE ATT&CK). It does **not** incorporate temporal data (time of day/year), specific victim company names, or data exfiltration details. Future iterations will expand to a multi-source design to address these variables.
@@ -39,6 +39,10 @@ python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.
 | 3 | `python prepare_dataset.py` | Validates and cleans the data for modelling | Class counts: Nation-State 85, Other/Unknown 44, Cybercriminal 43 |
 | 4 | `python split_data.py` | Splits actors into 5 test folds with no overlap | Fold table with 17 Nation-State per fold |
 | 5 | `python eda.py` | Prints statistics and saves charts to `figures/` | `Figures saved to figures/` |
+| 6 | `python train.py` | Trains and compares 5 models with nested cross-validation; logs to MLflow (~1–2 min) | `Final model: logistic_regression, ...` |
+| 7 | `python error_analysis.py` | Analyses the selected model's mistakes; saves results to `results/` | `Saved results/misclassified.csv, ...` |
+
+**To view the experiments:** run `mlflow ui --backend-store-uri sqlite:///mlflow.db`, then open http://127.0.0.1:5000 in your browser. Press Ctrl+C in the terminal to stop it.
 
 If any script prints `ERROR:`, it has stopped on purpose. Read the message, fix that, and re-run the same step.
 
@@ -70,6 +74,7 @@ Threat-Actor-Prediction-Infrastructure/
 ├── LICENSE
 ├── .gitignore                       # Excludes .venv/ and the raw STIX file
 ├── .gitattributes                   # Tracks data CSVs with Git LFS
+├── mlflow.db                        # Local MLflow tracking store (git-ignored, created by train.py)
 ├── git-auto.ps1                     # Helper: stage, commit and push all changes in one command
 ├── requirements.txt                 # Pinned dependencies
 ├── fetch_mitre.py                   # 1. Download + SHA-256 verify raw data
@@ -77,6 +82,18 @@ Threat-Actor-Prediction-Infrastructure/
 ├── prepare_dataset.py               # 3. Validate, clean (active only, drop empty, merge Hacktivist)
 ├── split_data.py                    # 4. Stratified 5-fold CV assignment + leakage checks
 ├── eda.py                           # 5. Statistics and figures
+├── train.py                         # 6. Nested CV training of 5 models, MLflow tracking
+├── model_utils.py                   # Custom pipeline parts (feature filter) used by train.py
+├── error_analysis.py                # 7. Error analysis of the selected model
+├── MODEL_CARD.md                    # Documentation of the selected model
+├── results/                         # Model outputs (committed)
+│   ├── summary.csv                  # Mean/std metrics per model
+│   ├── fold_results.csv             # Per-fold metrics and best hyperparameters
+│   ├── oof_predictions.csv          # Out-of-fold prediction for every actor
+│   ├── misclassified.csv            # Actors the selected model got wrong
+│   ├── top_coefficients.csv         # Techniques driving each class
+│   ├── final_model.joblib           # Selected model, refitted on all 172 actors
+│   └── *.png                        # Confusion matrices, error-by-technique-count figure
 ├── apply_label_rule.py              # One-off: applied the written labelling rule to flagged labels
 ├── figures/                         # EDA charts (01–05) produced by eda.py
 └── data/
@@ -120,6 +137,8 @@ Produced by `prepare_dataset.py` from `features.csv`: active actors only, the 4 
   - **Tier 2 (Fine):** Specific-actor prediction. **Under review:** each actor appears in only one row, so it cannot be trained as standard classification. Partial-profile matching and campaign-level records are being assessed.
 
 ### Exposure Filtering
+
+*Applies to Tier 2 only, which is deferred (see Feature Engineering).*
 
 - **Inclusion Threshold:** Actors with fewer than **4** documented technique relationships are excluded from Tier 2 training to prevent noise.
 - **Tier 2 Confidence Tiers:**
@@ -166,8 +185,27 @@ To maintain dataset integrity without introducing bias through imputation:
 ### Preprocessing Pipeline
 - Features are binary (0/1), so no scaling or encoding is needed.
 - **Critical Rule:** any feature selection (e.g. a minimum-frequency filter) is fitted inside each training fold within a scikit-learn `Pipeline`, never on the full dataset.
+- The frequency filter is `MinFrequency` in `model_utils.py`; its `min_count` is tuned as a hyperparameter. The selected model's L1 penalty also does feature selection (61–71 of 498 techniques kept per class).
 
-## 6. Reproducibility
+## 6. Modelling & Experiments
+
+- **Task:** Tier 1, 3 classes, 172 actors (Tier 2 deferred).
+- **Evaluation:** nested cross-validation. Outer loop = the 5 saved folds in `folds.csv`; test actors are only used for scoring. Inner loop = `GridSearchCV` with 3-fold stratified CV on the training folds, scoring macro-F1.
+
+| Model | Hyperparameters searched | Configs |
+|---|---|---|
+| Majority-class baseline | – | 1 |
+| Technique-count baseline (LR on count only) | C: 0.01–100 | 5 |
+| Logistic regression (balanced, saga) | C: 0.01–100; penalty L1/L2; min_count 1/2/3/5 | 40 |
+| Random forest (balanced) | trees 100/300; max_depth None/10/20; min_samples_leaf 1/3; max_features sqrt/log2; min_count 1/2/5 | 72 |
+| Bernoulli naive Bayes | alpha 0.01–1.0; min_count 1/2/3/5 | 16 |
+
+- **Results (macro-F1, mean ± std over 5 outer folds):** RF 0.543 ± 0.070, LR 0.528 ± 0.062, NB 0.524 ± 0.075, count baseline 0.394 ± 0.072, majority 0.221 ± 0.002.
+- **Selection rule (one-standard-error):** among models within one std of the best, choose the most interpretable. RF, LR and NB were all within one std, so **logistic regression** (L1, C=10) was selected for its per-class coefficients. See `MODEL_CARD.md`.
+- **Compute:** CPU only (16 threads, `n_jobs=-1`). The full nested search takes about 70 seconds; NB fits in 0.1s vs 5–6s for RF/LR. A GPU would add cost with no benefit for models of this size.
+- **Tracking:** every model and fold is logged in MLflow (`mlflow.db`); summaries are exported to `results/`.
+
+## 7. Reproducibility
 
 ### Data, Dependencies and Labeling
 
@@ -176,13 +214,17 @@ To maintain dataset integrity without introducing bias through imputation:
 - **Dependencies:** Exact versions pinned in `requirements.txt` (e.g., `scikit-learn==1.7.2`). Developed on Python 3.10.6.
 - **Seeds:** `random_state=42` applied to all splits and model initializations.
 - **Labeling Source:** MITRE group description text only, under the written rule in Section 4. Each actor's label, attribution status, confidence and evidence are recorded row-by-row in `data/processed/actor_categories.csv` (`source_note` column).
+- **Experiment tracking:** MLflow 3.18.0 (pinned). Re-running `train.py` reproduced identical metrics (fixed seeds, saved folds).
+- **Run time:** about 70 seconds for the full nested search on a 16-thread CPU.
 
 ### Reproducing the environment and data
 
 - See **Quick Start** above.
 
 
-## 7. Limitations & Future Iterations
+## 8. Limitations & Future Iterations
+
+### Known Limitations
 
 - **Single-Source Dependency:** The current model relies exclusively on MITRE ATT&CK data for technique features. It cannot account for temporal patterns (e.g., time of day or seasonality), specific victim organizations, or the nature of compromised data. Later iterations will expand to a multi-source design incorporating incident and victim-context data to address these variables.
 
@@ -190,8 +232,21 @@ To maintain dataset integrity without introducing bias through imputation:
 
 - **Source Attribution Bias:** MITRE's group descriptions cite mainly US government advisories and Western commercial vendors, which have political and commercial incentives to frame adversaries as state-linked. "Stated" therefore means "stated by these sources", not independently confirmed.
 
-- **Exposure Bias in Actor Coverage:** An actor's number of documented technique relationships correlates with media and vendor attention rather than operational capability. Well-reported groups are over-represented in training data; newer, less-publicized, or less-successful actors may be under-represented or excluded entirely by the ≥4 relationship threshold. Reported Tier 2 metrics therefore reflect performance on well-documented actors and should not be read as general attribution accuracy.
+- **Exposure Bias in Actor Coverage:** An actor's number of documented technique relationships correlates with media and vendor attention rather than operational capability. Well-reported groups are over-represented in training data; newer, less-publicized, or less-successful actors may be under-represented or excluded entirely (actors with no documented techniques are dropped). Model accuracy reflects this: 0.74 for actors with 30+ documented techniques vs 0.42–0.46 for those with 4–29.
 
 - **Class Imbalance in Coarse Categories:** Nation-State makes up 49% of the modelling table (85 of 172). Hacktivist (2 actors) was consolidated into Other/Unknown because it was too small for 5-fold stratification. Macro-F1 and per-class precision/recall are used instead of accuracy, with a majority-class baseline (49.4% accuracy) as the minimum to beat.
 
+- **Label–Feature Overlap:** some top Cybercriminal techniques (Financial Theft, Data Encrypted for Impact) nearly restate the labelling rule, so part of the model's skill reflects the label definition rather than independent behaviour.
+
+- **Other/Unknown as a Sink Class:** it is predicted 73 times for 44 true members (28 Nation-State and 16 Cybercriminal actors leak into it), because "unknown" is a catch-all, not a coherent behaviour.
+
+- **Motive vs Behaviour:** well-documented errors sit on the motive/sponsor boundary (e.g. Wizard Spider predicted Nation-State, Contagious Interview predicted Cybercriminal, RedCurl predicted Nation-State). Labels encode *who and why*; techniques encode *how*.
+
 - **Scalability:** The current CSV-based infrastructure is appropriate for this dataset size but will require a relational database and a name-resolution layer as additional sources are integrated.
+
+### Future Iterations
+- Cross-check labels against an independent open source (MISP threat-actor galaxy).
+- Linux/macOS Quick Start.
+- Tier 2: count ATT&CK campaign objects; test partial-profile matching.
+- Ablation without definitional techniques; an abstain option for low-confidence predictions.
+- Context features (malware/software used, target sectors) to separate actors with similar tradecraft.
