@@ -100,7 +100,7 @@ def create_feature_table(groups, relationships, group_categories_map):
     print("Creating feature table...")
     
     # Get all unique technique IDs from relationships
-    all_technique_ids = set(r['target_id'] for r in relationships)
+    all_technique_ids = sorted(set(r['target_id'] for r in relationships))
     
     feature_rows = []
     for g in groups:
@@ -142,14 +142,20 @@ def main():
             print("Warning: actor_categories.csv does not have a 'group_id' column. Using 'id' as fallback.")
             group_categories_map = dict(zip(df_cats['id'], df_cats['target_category']))
     else:
-        print("Warning: actor_categories.csv not found. Feature table will have no target labels.")
-        group_categories_map = {}
-        
+        sys.exit(f"ERROR: {cat_file} not found. Labels are required to build the feature table.")
+
+    active_ids = {g['id'] for g in groups if not (g.get('revoked', False) or g.get('x_mitre_deprecated', False))}
+    unknown = set(group_categories_map) - group_ids
+    unlabelled = active_ids - set(group_categories_map)
+    if unknown or unlabelled:
+        sys.exit(f"ERROR: {len(unknown)} label IDs not in STIX data; {len(unlabelled)} active actors have no label.")
+    print(f"Label check passed: {len(active_ids)} active actors, all labelled.")
+
     features_df = create_feature_table(groups, relationships, group_categories_map)
     features_df.to_csv(os.path.join(FEATURES_DIR, 'features.csv'), index=False)
     
     print(f"Feature table created with {len(features_df)} rows.")
-    print(f"Check: {len(features_df[features_df['target_category'] != 'Other/Unknown'])} rows have verified labels.")
+    print(f"Check: {len(features_df[features_df['target_category'] != 'Other/Unknown'])} rows labelled Nation-State, Cybercriminal or Hacktivist.")
 
 if __name__ == "__main__":
     main()
