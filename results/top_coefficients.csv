@@ -1,0 +1,16 @@
+class,technique,coefficient
+Cybercriminal,Remote Access Tools,5.418
+Cybercriminal,Data Encrypted for Impact,3.342
+Cybercriminal,Dead Drop Resolver,3.244
+Cybercriminal,Financial Theft,2.888
+Cybercriminal,Domain Account,2.532
+Nation-State,Phishing,4.37
+Nation-State,Exploitation for Client Execution,3.206
+Nation-State,Hidden Window,3.025
+Nation-State,Indicator Removal from Tools,2.752
+Nation-State,System Owner/User Discovery,2.511
+Other/Unknown,Visual Basic,4.869
+Other/Unknown,Exploitation for Privilege Escalation,3.896
+Other/Unknown,Template Injection,3.753
+Other/Unknown,Obfuscated Files or Information,3.167
+Other/Unknown,DNS,2.995

@@ -1,0 +1,78 @@
+attack_id,group_name,target_category,pred,n_techniques,confidence,relabelled_m3
+G0025,APT17,Nation-State,Other/Unknown,2,low,False
+G0036,GCMAN,Cybercriminal,Other/Unknown,2,high,False
+G1049,AppleJeus,Nation-State,Other/Unknown,2,high,False
+G0013,APT30,Nation-State,Other/Unknown,2,low,False
+G1050,Water Galura,Cybercriminal,Other/Unknown,3,high,False
+G1038,TA578,Cybercriminal,Other/Unknown,4,low,False
+G0024,Putter Panda,Nation-State,Other/Unknown,4,high,False
+G1042,RedEcho,Nation-State,Other/Unknown,5,low,False
+G0003,Cleaver,Nation-State,Other/Unknown,5,low,False
+G0005,APT12,Nation-State,Other/Unknown,5,low,False
+G0103,Mofang,Nation-State,Other/Unknown,6,low,False
+G1037,TA577,Cybercriminal,Other/Unknown,6,high,False
+G0130,Ajax Security Team,Nation-State,Other/Unknown,6,low,False
+G1005,POLONIUM,Nation-State,Other/Unknown,7,low,True
+G0089,The White Company,Nation-State,Other/Unknown,7,high,False
+G0048,RTM,Cybercriminal,Other/Unknown,7,high,False
+G0136,IndigoZebra,Nation-State,Other/Unknown,7,low,False
+G0133,Nomadic Octopus,Nation-State,Other/Unknown,7,low,False
+G0124,Windigo,Cybercriminal,Other/Unknown,7,low,False
+G0033,Poseidon Group,Cybercriminal,Other/Unknown,8,low,False
+G0052,CopyKittens,Nation-State,Other/Unknown,8,low,False
+G0107,Whitefly,Other/Unknown,Nation-State,9,low,False
+G1007,Aoqin Dragon,Nation-State,Other/Unknown,9,low,False
+G0066,Elderwood,Nation-State,Other/Unknown,9,low,False
+G0115,GOLD SOUTHFIELD,Cybercriminal,Other/Unknown,9,high,False
+G0105,DarkVishnya,Cybercriminal,Other/Unknown,10,high,False
+G0009,Deep Panda,Nation-State,Other/Unknown,10,low,False
+G0051,FIN10,Cybercriminal,Other/Unknown,11,high,False
+G0053,FIN5,Cybercriminal,Other/Unknown,11,high,False
+G0085,FIN4,Cybercriminal,Other/Unknown,12,high,False
+G1026,Malteiro,Cybercriminal,Other/Unknown,12,high,False
+G0138,Andariel,Nation-State,Other/Unknown,12,high,False
+G0018,admin@338,Nation-State,Other/Unknown,12,low,False
+G1020,Mustard Tempest,Cybercriminal,Other/Unknown,12,high,False
+G0070,Dark Caracal,Nation-State,Other/Unknown,12,high,False
+G0122,Silent Librarian,Nation-State,Other/Unknown,13,high,False
+G0127,TA551,Cybercriminal,Other/Unknown,14,high,False
+G1045,Salt Typhoon,Nation-State,Cybercriminal,14,high,False
+G0134,Transparent Tribe,Nation-State,Other/Unknown,14,low,False
+G0131,Tonto Team,Nation-State,Other/Unknown,15,high,False
+G1011,EXOTIC LILY,Cybercriminal,Other/Unknown,15,high,False
+G1008,SideCopy,Nation-State,Other/Unknown,16,low,False
+G0078,Gorgon Group,Other/Unknown,Cybercriminal,16,low,False
+G0021,Molerats,Other/Unknown,Cybercriminal,16,low,False
+G0038,Stealth Falcon,Nation-State,Other/Unknown,16,low,True
+G1002,BITTER,Other/Unknown,Nation-State,16,low,False
+G0077,Leafminer,Nation-State,Other/Unknown,17,low,False
+G1034,Daggerfly,Nation-State,Other/Unknown,17,low,False
+G0142,Confucius,Other/Unknown,Nation-State,19,low,False
+G1012,CURIUM,Other/Unknown,Nation-State,19,low,True
+G0112,Windshift,Other/Unknown,Nation-State,19,low,False
+G1033,Star Blizzard,Nation-State,Cybercriminal,20,high,False
+G0140,LazyScripter,Other/Unknown,Cybercriminal,20,low,False
+G0030,Lotus Blossom,Other/Unknown,Nation-State,21,low,False
+G1030,Agrius,Nation-State,Cybercriminal,22,high,False
+G1047,Velvet Ant,Other/Unknown,Cybercriminal,22,low,False
+G0100,Inception,Other/Unknown,Nation-State,22,low,False
+G1022,ToddyCat,Other/Unknown,Nation-State,25,low,False
+G1040,Play,Cybercriminal,Nation-State,26,high,False
+G0091,Silence,Cybercriminal,Nation-State,28,high,False
+G1018,TA2541,Cybercriminal,Nation-State,28,high,False
+G0121,Sidewinder,Nation-State,Other/Unknown,30,low,False
+G1046,Storm-1811,Cybercriminal,Nation-State,31,high,False
+G1044,APT42,Nation-State,Cybercriminal,32,high,False
+G0092,TA505,Cybercriminal,Nation-State,34,high,False
+G0143,Aquatic Panda,Nation-State,Cybercriminal,35,low,False
+G0061,FIN8,Cybercriminal,Nation-State,36,high,False
+G1001,HEXANE,Other/Unknown,Nation-State,36,low,False
+G0037,FIN6,Cybercriminal,Nation-State,40,high,False
+G0081,Tropic Trooper,Other/Unknown,Nation-State,40,low,False
+G1039,RedCurl,Other/Unknown,Nation-State,41,low,False
+G0117,Fox Kitten,Nation-State,Cybercriminal,41,low,True
+G1004,LAPSUS$,Cybercriminal,Nation-State,43,high,False
+G1016,FIN13,Cybercriminal,Nation-State,53,high,False
+G1052,Contagious Interview,Nation-State,Cybercriminal,54,low,False
+G1055,VOID MANTICORE,Nation-State,Cybercriminal,63,high,False
+G0102,Wizard Spider,Cybercriminal,Nation-State,64,high,False
