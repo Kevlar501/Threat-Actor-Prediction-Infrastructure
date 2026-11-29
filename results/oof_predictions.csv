@@ -1,0 +1,173 @@
+group_id,attack_id,group_name,fold,target_category,n_techniques,pred_majority_baseline,pred_count_baseline,pred_logistic_regression,pred_random_forest,pred_bernoulli_nb
+intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340,G0082,APT38,4,Nation-State,56,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--01e28736-2ffc-455b-9880-ed4d1407ae07,G0119,Indrik Spider,1,Cybercriminal,33,Nation-State,Nation-State,Cybercriminal,Nation-State,Cybercriminal
+intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a,G1043,BlackByte,0,Cybercriminal,48,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Nation-State
+intrusion-set--03506554-5f37-4f8f-9ce4-0e9f01a1b484,G0066,Elderwood,0,Nation-State,9,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--03be849d-b5a2-4766-9dda-48976bae5710,G1008,SideCopy,4,Nation-State,16,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--06a11b7e-2a36-47fe-8d3e-82c265df3258,G0093,GALLIUM,1,Nation-State,31,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--090242d7-73fc-4738-af68-20162f7a5aae,G0025,APT17,0,Nation-State,2,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9,G0022,APT3,4,Nation-State,44,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--0d4ac089-ced4-4cc4-a989-174d08e6d030,G1020,Mustard Tempest,3,Cybercriminal,12,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--0ea72cd5-ca30-46ba-bc04-378f701c658f,G0036,GCMAN,3,Cybercriminal,2,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--0ec2f388-bf0f-4b5c-97b1-fc736d26c25f,G0094,Kimsuky,0,Nation-State,130,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--129f2f77-1ab2-4c35-bd5e-21260cee92af,G1011,EXOTIC LILY,4,Cybercriminal,15,Nation-State,Other/Unknown,Other/Unknown,Nation-State,Other/Unknown
+intrusion-set--13ef3485-70d2-4567-b934-0e83c1eafcf1,G1037,TA577,1,Cybercriminal,6,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--14225573-63b5-4e50-ba9a-5fdcaf6a7b4c,G1049,AppleJeus,1,Nation-State,2,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--16ade1aa-0ea1-4bb7-88cc-9079df2ae756,G0018,admin@338,0,Nation-State,12,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2,G1017,Volt Typhoon,3,Nation-State,81,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0,G0040,Patchwork,2,Nation-State,41,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7,G0096,APT41,2,Nation-State,82,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--1c3dcf91-b859-4aae-a09c-ae26dc8b6390,G1045,Salt Typhoon,2,Nation-State,14,Nation-State,Other/Unknown,Cybercriminal,Other/Unknown,Cybercriminal
+intrusion-set--1c63d4ec-0a75-4daa-b1df-0d11af3d3cc1,G0035,Dragonfly,4,Nation-State,56,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--1f0f9a14-11aa-49aa-9174-bcd0eaa979de,G0120,Evilnum,2,Cybercriminal,11,Nation-State,Other/Unknown,Cybercriminal,Other/Unknown,Other/Unknown
+intrusion-set--1f21da59-6a13-455b-afd0-d58d0a5a7d27,G0078,Gorgon Group,3,Other/Unknown,16,Nation-State,Other/Unknown,Cybercriminal,Nation-State,Other/Unknown
+intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f,G0045,menuPass,3,Nation-State,46,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e,G0050,APT32,3,Nation-State,78,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--2688b13e-8e71-405a-9c40-0dee94bddf87,G0125,HAFNIUM,1,Nation-State,44,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--269e8108-68c6-4f99-b911-14b2e765dec2,G0069,MuddyWater,4,Nation-State,68,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--277d2f87-2ae5-4730-a3aa-50c1fdff9656,G0041,Strider,4,Other/Unknown,3,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--2a158b0a-7ef8-43cb-9985-bf34d1e12050,G0019,Naikon,2,Nation-State,14,Nation-State,Other/Unknown,Nation-State,Nation-State,Other/Unknown
+intrusion-set--2a7914cf-dff3-428d-ab0f-1014d1c28aeb,G0037,FIN6,0,Cybercriminal,40,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--2c40f629-6cf9-4f75-af32-9a98caec24ae,G1042,RedEcho,2,Nation-State,5,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf,G0047,Gamaredon Group,0,Nation-State,70,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--2e5d3a83-fe00-41a5-9b60-237efc84832f,G0002,Moafee,0,Other/Unknown,1,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee,G0084,Gallmaker,1,Other/Unknown,6,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--319fd652-edde-46b2-9987-3519493989f5,G1046,Storm-1811,4,Cybercriminal,31,Nation-State,Nation-State,Nation-State,Other/Unknown,Cybercriminal
+intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74,G0077,Leafminer,1,Nation-State,17,Nation-State,Other/Unknown,Other/Unknown,Nation-State,Other/Unknown
+intrusion-set--35d1b3be-49d4-42f1-aaa6-ef159c880bca,G0139,TeamTNT,2,Cybercriminal,56,Nation-State,Nation-State,Cybercriminal,Nation-State,Nation-State
+intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc,G0046,FIN7,3,Cybercriminal,67,Nation-State,Nation-State,Cybercriminal,Nation-State,Nation-State
+intrusion-set--381fcf73-60f6-4ab2-9991-6af3cbc35192,G0034,Sandworm Team,2,Nation-State,79,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--38863958-a201-4ce1-9dbe-539b0b6804e0,G0095,Machete,2,Other/Unknown,11,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--38fd6a28-3353-4f2b-bb2b-459fecd5c648,G0026,APT18,2,Other/Unknown,12,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--39d6890e-7f23-4474-b8ef-e7b0343c5fc8,G0138,Andariel,1,Nation-State,12,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--3ea7add5-5b8f-45d8-b1f1-905d2729d62a,G1012,CURIUM,4,Other/Unknown,19,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--3fc023b2-c5cc-481d-9c3e-70141ae1a87e,G0121,Sidewinder,0,Nation-State,30,Nation-State,Cybercriminal,Other/Unknown,Nation-State,Nation-State
+intrusion-set--420ac20b-f2b9-42b8-aa1a-6d4b72895ca4,G0129,Mustang Panda,3,Nation-State,85,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--4283ae19-69c7-4347-a35e-b56f08eb660b,G0128,ZIRCONIUM,0,Nation-State,29,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--44102191-3a31-45f8-acbe-34bdb441d5ad,G0106,Rocke,1,Cybercriminal,36,Nation-State,Nation-State,Cybercriminal,Nation-State,Cybercriminal
+intrusion-set--44d37b89-a739-4810-9111-0d2617a8939b,G1015,Scattered Spider,1,Cybercriminal,64,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--44e43fad-ffcb-4210-abcf-eaaed9735f80,G0087,APT39,2,Nation-State,53,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630,G1048,UNC3886,1,Nation-State,49,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--46599a4a-77ee-4697-9474-2683b6464859,G1052,Contagious Interview,2,Nation-State,54,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Nation-State
+intrusion-set--467271fd-47c0-4e90-a3f9-d84f5cf790d0,G1018,TA2541,2,Cybercriminal,28,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d,G1024,Akira,4,Cybercriminal,17,Nation-State,Other/Unknown,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--4a2ce82e-1a74-468a-a6fb-bbead541383c,G0067,APT37,2,Nation-State,29,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--4c4a7846-45d5-4761-8eea-725fa989914c,G1009,Moses Staff,1,Other/Unknown,12,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d,G0049,OilRig,4,Nation-State,76,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--4e868dad-682d-4897-b8df-2dc98f46c68a,G0124,Windigo,0,Cybercriminal,7,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--54dfec3e-6464-4f74-9d69-b7c817b7e5a3,G0126,Higaisa,0,Nation-State,28,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--55033a4d-3ffe-46b2-99b4-2c1541e9ce1c,G0008,Carbanak,1,Cybercriminal,9,Nation-State,Other/Unknown,Cybercriminal,Other/Unknown,Other/Unknown
+intrusion-set--56319646-eb6e-41fc-ae53-aadfa7adb924,G0081,Tropic Trooper,1,Other/Unknown,40,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--5636b7b3-d99b-4edd-aa05-ee649c1d4ef1,G0071,Orangeworm,3,Other/Unknown,2,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--56a05d27-4d47-418a-b330-781c5614f202,G1041,Sea Turtle,3,Nation-State,27,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--5cbe0d3b-6fb1-471f-b591-4b192915116d,G0039,Suckfly,0,Other/Unknown,5,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--5ce5392a-3a6c-4e07-9df3-9b6a9159ac45,G0024,Putter Panda,0,Nation-State,4,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--5f3d0238-d058-44a9-8812-3dd1b6741a8c,G1005,POLONIUM,4,Nation-State,7,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--62a64fd3-aaf7-4d09-a375-d6f8bb118481,G0062,TA459,3,Other/Unknown,5,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--64b52e7d-b2c4-4a02-9372-08a463f5dc11,G0143,Aquatic Panda,3,Nation-State,35,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--64d5f96a-f121-4d19-89f6-6709f5c49faa,G1007,Aoqin Dragon,1,Nation-State,9,Nation-State,Other/Unknown,Other/Unknown,Nation-State,Other/Unknown
+intrusion-set--6566aac9-dad8-4332-ae73-20c23bad7f02,G0137,Ferocious Kitten,4,Other/Unknown,6,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--6688d679-ccdb-4f12-abf6-c7545dd767a4,G0089,The White Company,4,Nation-State,7,Nation-State,Other/Unknown,Other/Unknown,Nation-State,Other/Unknown
+intrusion-set--6713ab67-e25b-49cc-808d-2b36d4fbc35c,G0004,Ke3chang,1,Nation-State,46,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--674582ec-51c4-42ce-b409-797239e37a2a,G1031,Saint Bear,3,Nation-State,18,Nation-State,Cybercriminal,Nation-State,Nation-State,Cybercriminal
+intrusion-set--6a2e693f-24e5-451a-9f88-b36a108e5662,G0006,APT1,0,Nation-State,23,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--6b9ebeb5-20bf-48b0-afb7-988d769a2f01,G0079,DarkHydrus,4,Other/Unknown,7,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--6eded342-33e5-4451-b6b2-e1c62863129f,G0142,Confucius,3,Other/Unknown,19,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--6fe8a2a1-a1b0-4af8-953d-4babd329f8f8,G0098,BlackTech,3,Nation-State,14,Nation-State,Other/Unknown,Nation-State,Nation-State,Other/Unknown
+intrusion-set--7113eaa5-ba79-4fb3-b68a-398ee9cd698e,G0065,Leviathan,0,Nation-State,50,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--7251b44b-6072-476c-b8d9-a6e32c355b28,G1019,MoustachedBouncer,1,Other/Unknown,8,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--7331c66a-5601-4d3f-acf6-ad9e3035eb40,G0043,Group5,0,Other/Unknown,4,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--73a80fab-2aa3-48e0-a4d0-3a4828200aee,G0108,Blue Mockingbird,3,Cybercriminal,22,Nation-State,Cybercriminal,Cybercriminal,Other/Unknown,Cybercriminal
+intrusion-set--75a07184-a7e5-4222-95a1-a04dbc96a29c,G1035,Winter Vivern,1,Nation-State,27,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--76565741-3452-4069-ab08-80c0ea95bbeb,G0083,SilverTerrier,2,Other/Unknown,4,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--7a19ecb1-3c65-4de3-a230-993516aed6a6,G0010,Turla,2,Nation-State,68,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--7b404cd0-3ae9-41d4-90c0-023793d35d97,G1053,Storm-0501,2,Cybercriminal,42,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446,G0033,Poseidon Group,2,Cybercriminal,8,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d,G0092,TA505,4,Cybercriminal,34,Nation-State,Nation-State,Nation-State,Cybercriminal,Nation-State
+intrusion-set--7f848c02-4d1e-4808-a4ae-4670681370a9,G1002,BITTER,2,Other/Unknown,16,Nation-State,Other/Unknown,Nation-State,Nation-State,Other/Unknown
+intrusion-set--813636db-3939-4a45-bea9-6113e970c029,G0105,DarkVishnya,4,Cybercriminal,10,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--82323c70-4186-4b61-94f5-b227c3b28e89,G1039,RedCurl,4,Other/Unknown,41,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--85403903-15e0-4f9f-9be4-a259ecad4022,G0053,FIN5,1,Cybercriminal,11,Nation-State,Other/Unknown,Other/Unknown,Cybercriminal,Other/Unknown
+intrusion-set--88489675-d216-4884-a98f-49a89fcc1643,G0103,Mofang,0,Nation-State,6,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--88b7dbc2-32d3-4e31-af2f-3fc24e1582d7,G0030,Lotus Blossom,1,Other/Unknown,21,Nation-State,Cybercriminal,Nation-State,Nation-State,Cybercriminal
+intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8,G0038,Stealth Falcon,3,Nation-State,16,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542,G0016,APT29,0,Nation-State,66,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12,G0070,Dark Caracal,2,Nation-State,12,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--8b1e16f6-e7c8-4b7a-a5df-f81232c13e2f,G1021,Cinnamon Tempest,0,Cybercriminal,19,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--8c1f0187-0826-4320-bddc-5f326cfcfe2c,G0114,Chimera,4,Nation-State,59,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--8cf6e33b-b6ef-4a1f-a77c-0ecdde93161f,G1054,MirrorFace,3,Nation-State,43,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--8f5e8dc7-739d-4f5e-a8a1-a66e004d7063,G0003,Cleaver,2,Nation-State,5,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--90784c1e-4aba-40eb-9adf-7556235e6384,G0122,Silent Librarian,2,Nation-State,13,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--918da025-04bd-48af-b6c4-f3e4d1b915eb,G1051,Medusa Group,3,Cybercriminal,57,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--93f52415-0fe4-4d3d-896c-fc9b8e88ab90,G0060,BRONZE BUTLER,4,Nation-State,40,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--94873029-f950-4268-9cfd-5032e15cb182,G0127,TA551,2,Cybercriminal,14,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--96e239be-ad99-49eb-b127-3007b8c1bec9,G0020,Equation,3,Other/Unknown,4,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--9735c036-8ebe-47e9-9c77-b0ae656dab93,G0135,BackdoorDiplomacy,3,Other/Unknown,15,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--9b36c218-4d80-4ec6-a68d-cc2886bbe410,G1033,Star Blizzard,0,Nation-State,20,Nation-State,Cybercriminal,Cybercriminal,Nation-State,Nation-State
+intrusion-set--9e729a7e-0dd6-4097-95bf-db8d64911383,G0012,Darkhotel,1,Nation-State,24,Nation-State,Cybercriminal,Nation-State,Nation-State,Other/Unknown
+intrusion-set--a0cb9370-e39b-44d5-9f50-ef78e412b973,G0001,Axiom,2,Nation-State,16,Nation-State,Other/Unknown,Nation-State,Nation-State,Cybercriminal
+intrusion-set--a5cfbc79-316c-42f2-915d-6e8fef4085f8,G1038,TA578,0,Cybercriminal,4,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--a653431d-6a5e-4600-8ad3-609b5af57064,G0009,Deep Panda,3,Nation-State,10,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--a7f57cc1-4540-4429-823f-f4e56b8473c9,G1003,Ember Bear,1,Nation-State,47,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--abc5a1d4-f0dc-49d1-88a1-4a80e478bb03,G0140,LazyScripter,3,Other/Unknown,20,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1,G0112,Windshift,2,Other/Unknown,19,Nation-State,Cybercriminal,Nation-State,Nation-State,Other/Unknown
+intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3,G0123,Volatile Cedar,4,Other/Unknown,5,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--b516b235-fc7d-4635-aca5-3d33312339c3,G1022,ToddyCat,0,Other/Unknown,25,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--b74f909f-8e52-4b69-b770-162bf59a1b4e,G0107,Whitefly,2,Other/Unknown,9,Nation-State,Other/Unknown,Nation-State,Other/Unknown,Other/Unknown
+intrusion-set--b7f627e2-0817-4cd5-8d50-e75f8aa85cc6,G1014,LuminousMoth,2,Nation-State,28,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--b8137919-38cb-4db0-90f3-437be885faba,G1030,Agrius,1,Nation-State,22,Nation-State,Cybercriminal,Cybercriminal,Nation-State,Nation-State
+intrusion-set--be8847e0-9512-45db-895e-f871ab6d3820,G1050,Water Galura,3,Cybercriminal,3,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c,G0007,APT28,2,Nation-State,93,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--bf668120-e9a6-4017-a014-bfc0f5232656,G1026,Malteiro,1,Cybercriminal,12,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--bfc5ddb3-4dfb-4278-8928-020e1b3feddd,G1013,Metador,1,Other/Unknown,9,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--c0291346-defe-48d7-9542-9e074ba1bdfb,G1044,APT42,4,Nation-State,32,Nation-State,Nation-State,Cybercriminal,Nation-State,Nation-State
+intrusion-set--c1aab4c9-4c34-4f4f-8541-d529e46a07f9,G1023,APT5,4,Nation-State,29,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--c21dd6f1-1364-4a70-a1f7-783080ec34ee,G0117,Fox Kitten,3,Nation-State,41,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--c416b28c-103b-4df1-909e-78089a7e0e5f,G0048,RTM,2,Cybercriminal,7,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--c47f937f-1022-4f42-8525-e7a4779a14cb,G0005,APT12,1,Nation-State,5,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--c4d50cdf-87ce-407d-86d8-862883485842,G0099,APT-C-36,4,Nation-State,38,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--c5574ca0-d5a4-490a-b207-e4658e5fd1d7,G0029,Scarlet Mimic,0,Other/Unknown,1,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--c5947e1c-1cbc-434c-94b8-27c7e3be0fff,G0044,Winnti Group,3,Other/Unknown,6,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--c5b81590-6814-4d2a-8baa-15c4b6c7f960,G0131,Tonto Team,3,Nation-State,15,Nation-State,Other/Unknown,Other/Unknown,Nation-State,Other/Unknown
+intrusion-set--c77c5576-ca19-42ed-a36f-4b4486a84133,G0115,GOLD SOUTHFIELD,1,Cybercriminal,9,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a,G0032,Lazarus Group,3,Nation-State,93,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--cb41e991-65f4-4668-a65f-f4200545b5a1,G1032,INC Ransom,3,Cybercriminal,25,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034,G1006,Earth Lusca,4,Nation-State,44,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--d0b3393b-3bec-4ba3-bda9-199d30db47b6,G0085,FIN4,4,Cybercriminal,12,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--d13c8a7f-740b-4efa-a232-de7d6bb05321,G0091,Silence,0,Cybercriminal,28,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--d1acfbb3-647b-4723-9154-800ec119006e,G0054,Sowbug,2,Other/Unknown,9,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--d519164e-f5fa-4b8c-a1fb-cf0172ad0983,G0028,Threat Group-1314,1,Other/Unknown,4,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--d69e568e-9ac8-4c08-b32c-d93b43ba9172,G0076,Thrip,4,Other/Unknown,4,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--d6e88e18-81e8-4709-82d8-973095da1e70,G0023,APT16,4,Other/Unknown,1,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--d8bc9788-4f7d-41a9-9e9d-ee1ea18a8cf7,G1004,LAPSUS$,4,Cybercriminal,43,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--da49b9f1-ca99-443f-9728-0a074db66850,G0063,BlackOasis,1,Other/Unknown,1,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--dc6fe6ee-04c2-49be-ba3d-f38d2463c02a,G0080,Cobalt Group,2,Cybercriminal,34,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--dcd81c6e-ebf7-4a16-93e0-9a97fa49c88a,G0052,CopyKittens,2,Nation-State,8,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--dd2d9ca6-505b-4860-a604-233685b802c7,G0102,Wizard Spider,0,Cybercriminal,64,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--df71bb3b-813c-45eb-a8bc-f2a419837411,G0021,Molerats,0,Other/Unknown,16,Nation-State,Other/Unknown,Cybercriminal,Other/Unknown,Other/Unknown
+intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971,G1047,Velvet Ant,3,Other/Unknown,22,Nation-State,Cybercriminal,Cybercriminal,Other/Unknown,Cybercriminal
+intrusion-set--e44e0985-bc65-4a8f-b578-211c858128e3,G0134,Transparent Tribe,1,Nation-State,14,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--e5603ea8-4c36-40e7-b7af-a077d24fedc1,G0136,IndigoZebra,0,Nation-State,7,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--e6db1e55-b199-4b6b-8633-989345ee45e0,G1036,Moonstone Sleet,3,Nation-State,30,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--ead23196-d7b6-4ce6-a124-4ab4b67d81bd,G0100,Inception,4,Other/Unknown,22,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--ebd7ce77-c9ba-4fba-bb28-58296ac66559,G1055,VOID MANTICORE,1,Nation-State,63,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Nation-State
+intrusion-set--ecbf507f-6786-4121-a4cc-0fd6a8d3a29d,G1040,Play,0,Cybercriminal,26,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--efed95ba-d7e8-47ff-8c53-99c42426ee7c,G0056,PROMETHIUM,2,Other/Unknown,11,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--f047ee18-7985-4946-8bfb-4ed754d3a0dd,G0013,APT30,0,Nation-State,2,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--f29b7c5e-2439-42ad-a86f-9f8984fafae3,G1001,HEXANE,0,Other/Unknown,36,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--f3be6240-f68e-47e1-90d2-ad8f3b3bb8a6,G1034,Daggerfly,1,Nation-State,17,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142,G0075,Rancor,0,Other/Unknown,9,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--f8cb7b36-62ef-4488-8a6d-a7033e3271c1,G0090,WIRTE,4,Nation-State,26,Nation-State,Cybercriminal,Nation-State,Nation-State,Nation-State
+intrusion-set--f9c06633-dcff-48a1-8588-759e7cec5694,G0068,PLATINUM,0,Other/Unknown,11,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--f9d6633a-55e6-4adc-9263-6ae080421a13,G0059,Magic Hound,4,Nation-State,78,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--fa19de15-6169-428d-9cd6-3ca3d56075b7,G0130,Ajax Security Team,1,Nation-State,6,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c,G0027,Threat Group-3390,3,Nation-State,57,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--fbd29c89-18ba-4c2d-b792-51c0adee049f,G0064,APT33,4,Nation-State,31,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--fbe9387f-34e6-4828-ac28-3080020c597b,G0051,FIN10,2,Cybercriminal,11,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--fd19bd82-1b14-49a1-a176-6cdc46b8a826,G0061,FIN8,0,Cybercriminal,36,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4,G1016,FIN13,1,Cybercriminal,53,Nation-State,Nation-State,Nation-State,Nation-State,Nation-State
+intrusion-set--fe8796a4-2a02-41a0-9d27-7aa1e995feb6,G0073,APT19,0,Nation-State,21,Nation-State,Cybercriminal,Nation-State,Nation-State,Other/Unknown
+intrusion-set--fe98767f-9df8-42b9-83c9-004b1dec8647,G0011,PittyTiger,1,Other/Unknown,2,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--fed4f0a2-4347-4530-b0f5-6dfd49b29172,G0133,Nomadic Octopus,3,Nation-State,7,Nation-State,Other/Unknown,Other/Unknown,Other/Unknown,Other/Unknown
+intrusion-set--20f26558-e05d-46cf-8847-c2b5a83ee779,G1056,TeamPCP,3,Cybercriminal,36,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal
+intrusion-set--5e30362d-935b-4b1c-8bf2-96c7b7b7e299,G1057,ShinyHunters,4,Cybercriminal,46,Nation-State,Nation-State,Cybercriminal,Cybercriminal,Cybercriminal
