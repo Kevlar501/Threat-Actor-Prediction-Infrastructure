@@ -7,22 +7,91 @@ This project builds a machine learning system to predict the **Threat Actor Cate
 - **Data Source:** MITRE ATT&CK STIX Data (Enterprise Domain).
 - **Limitations:** This initial iteration uses a single-source dataset (MITRE ATT&CK). It does **not** incorporate temporal data (time of day/year), specific victim company names, or data exfiltration details. Future iterations will expand to a multi-source design to address these variables.
 
+## Quick Start (Windows PowerShell)
+
+Copy each command one line at a time. After each step, check you see the "✅ You should see" line before moving on.
+
+### Before you start (one-time)
+You need three things installed:
+- **Python 3.10** – check with `python --version`
+- **Git** – check with `git --version`
+- **Git LFS** – check with `git lfs version` (if missing, install from https://git-lfs.com)
+
+### Step 1 – Get the project
+```
+git lfs install; git clone https://github.com/Kevlar501/Threat-Actor-Prediction-Infrastructure.git; cd Threat-Actor-Prediction-Infrastructure
+```
+✅ You should see the files download, then your prompt ends in `Threat-Actor-Prediction-Infrastructure>`.
+
+### Step 2 – Set up Python (creates a private environment for this project)
+```
+python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
+```
+✅ Your prompt now starts with `(.venv)` and the install finishes without red errors.
+
+> Every time you open a new terminal, re-run only `.\.venv\Scripts\Activate.ps1` (you don't need to reinstall).
+
+### Step 3 – Run the pipeline (in this order)
+| # | Command | What it does | ✅ Last line you should see |
+|---|---|---|---|
+| 1 | `python fetch_mitre.py` | Downloads MITRE ATT&CK v19.2 and checks it isn't corrupted | `Data acquisition complete and verified.` |
+| 2 | `python transform_data.py` | Turns the raw file into tables and the feature table | `Check: 131 rows labelled ...` |
+| 3 | `python prepare_dataset.py` | Validates and cleans the data for modelling | Class counts: Nation-State 85, Other/Unknown 44, Cybercriminal 43 |
+| 4 | `python split_data.py` | Splits actors into 5 test folds with no overlap | Fold table with 17 Nation-State per fold |
+| 5 | `python eda.py` | Prints statistics and saves charts to `figures/` | `Figures saved to figures/` |
+
+If any script prints `ERROR:`, it has stopped on purpose. Read the message, fix that, and re-run the same step.
+
+### If something goes wrong
+| Problem | Fix |
+|---|---|
+| `running scripts is disabled on this system` when activating | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then activate again |
+| `python` not found, or the wrong version | Install Python 3.10 and tick "Add Python to PATH" |
+| CSV files contain text like `version https://git-lfs...` | Git LFS wasn't set up before cloning. Run `git lfs install; git lfs pull` |
+| `No module named pandas` (or similar) | You forgot to activate. Run `.\.venv\Scripts\Activate.ps1` |
+
+### Saving your changes to GitHub (optional helper)
+`git-auto.ps1` stages, commits and pushes everything in one go.
+
+- With a message: `.\git-auto.ps1 "Describe what you changed"`
+- Without one, it asks you for a message: `.\git-auto.ps1`
+
+It shows the files it's about to commit before asking for the message. **Check that list.** The script stages *every* changed file that isn't excluded by `.gitignore`, so a stray file would get committed too. If nothing has changed, it says so and stops. If the push fails, your commit is still saved locally.
+
+> If you get `running scripts is disabled`, use the same fix as above: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
+
 ## 2. Data Storage & Management
 
 ### Directory Structure
 
 ```text
-data/
-├── raw/
-│   ├── enterprise-attack-19.2.json  # Pinned version, excluded from Git
-│   └── MANIFEST.md                  # SHA-256 checksums and download dates
-├── processed/
-│   ├── actors.csv                   # Normalized actor metadata
-│   ├── techniques.csv               # Normalized technique metadata
-│   ├── relationships.csv            # Actor-Technique links
-│   └── actor_categories.csv         # Manual coarse-category mapping
-└── features/
-    └── features.csv                 # Final flat feature table for modeling
+Threat-Actor-Prediction-Infrastructure/
+├── README.md
+├── LICENSE
+├── .gitignore                       # Excludes .venv/ and the raw STIX file
+├── .gitattributes                   # Tracks data CSVs with Git LFS
+├── git-auto.ps1                     # Helper: stage, commit and push all changes in one command
+├── requirements.txt                 # Pinned dependencies
+├── fetch_mitre.py                   # 1. Download + SHA-256 verify raw data
+├── transform_data.py                # 2. Build processed CSVs + feature table; label checks
+├── prepare_dataset.py               # 3. Validate, clean (active only, drop empty, merge Hacktivist)
+├── split_data.py                    # 4. Stratified 5-fold CV assignment + leakage checks
+├── eda.py                           # 5. Statistics and figures
+├── apply_label_rule.py              # One-off: applied the written labelling rule to flagged labels
+├── figures/                         # EDA charts (01–05) produced by eda.py
+└── data/
+    ├── raw/
+    │   ├── enterprise-attack-19.2.json  # Pinned v19.2, downloaded by fetch_mitre.py, excluded from Git
+    │   └── MANIFEST.md                  # Version, SHA-256 checksum, download date
+    ├── processed/                       # (Git LFS)
+    │   ├── actors.csv                   # Actor metadata incl. revoked/deprecated flags
+    │   ├── techniques.csv               # Technique metadata
+    │   ├── relationships.csv            # Actor-technique links
+    │   └── actor_categories.csv         # Tier 1 labels (curated, not generated), with source notes
+    └── features/                        # (Git LFS)
+        ├── features.csv                 # Full feature table: 191 actors x 498 techniques
+        ├── model_table.csv              # Modelling table: 172 actors, 3 classes
+        └── folds.csv                    # CV fold assignment for each actor
 ```
 
 ### Storage Justification
@@ -106,13 +175,8 @@ To maintain dataset integrity without introducing bias through imputation:
 
 ### Reproducing the environment and data
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python fetch_mitre.py      # downloads and checksum-verifies raw data
-python transform_data.py   # builds data/processed/ and data/features/
-```
+- See **Quick Start** above.
+
 
 ## 7. Limitations & Future Iterations
 
