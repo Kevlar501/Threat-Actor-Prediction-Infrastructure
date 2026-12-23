@@ -1,0 +1,21 @@
+name,label,reason,n_techniques,n_unmapped,nearest_actor,jaccard
+Anthropic AI-orchestrated Campaign,Nation-State,Likely China-nexus espionage actor,25,1,ShinyHunters,0.203
+ArcaneDoor,Nation-State,Assessed as state-sponsored,24,1,Winter Vivern,0.244
+C0010,Nation-State,Espionage in support of Iranian interests,9,0,Mustard Tempest,0.312
+Cutting Edge,Nation-State,Suspected China-nexus espionage,31,0,APT5,0.304
+FunnyDream,Nation-State,Suspected Chinese espionage against government targets,14,0,APT1,0.321
+Night Dragon,Nation-State,Espionage with China-based actor assessed,29,0,TA505,0.26
+Operation Digital Eye,Nation-State,Suspected PRC-nexus actors,22,0,Blue Mockingbird,0.222
+Operation Wocao,Nation-State,Suspected China-based espionage,70,0,Chimera,0.402
+Operation Dust Storm,Nation-State,"Espionage against government, defence and infrastructure targets",17,0,Transparent Tribe,0.476
+FrostyGoop Incident,Nation-State,Sabotage against critical infrastructure,4,1,Volatile Cedar,0.286
+C0015,Cybercriminal,Ransomware intrusion (financial motive implied),34,0,menuPass,0.231
+C0018,Cybercriminal,Ransomware intrusion (financial motive implied),19,0,INC Ransom,0.257
+Water Curupira Pikabot Distribution,Cybercriminal,Linked to ransomware deployment (financial motive implied),10,0,TA551,0.333
+Frankenstein,Other/Unknown,No state link or motive stated,26,1,Sidewinder,0.366
+J-magic Campaign,Other/Unknown,No state link or motive stated,4,0,PROMETHIUM,0.154
+Operation MidnightEclipse,Other/Unknown,No state link or motive stated,16,1,Cinnamon Tempest,0.25
+Pikabot Distribution February 2024,Other/Unknown,No state link or motive stated,3,1,TA577,0.286
+ShadowRay,Other/Unknown,No state link or motive stated,9,1,Moses Staff,0.312
+CostaRicto,Other/Unknown,"Suspected hacker-for-hire, no state link",10,0,IndigoZebra,0.214
+Operation Honeybee,Other/Unknown,"No state link, espionage or sabotage not stated",27,1,menuPass,0.259
