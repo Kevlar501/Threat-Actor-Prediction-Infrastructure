@@ -121,6 +121,10 @@ def fit(X_actors, y_actors, X_extra, y_extra):
 
 def main():
     mlflow.set_tracking_uri(TRACKING_URI)
+    if "--promote" in sys.argv:
+        MlflowClient().set_registered_model_alias(REGISTRY, "champion", sys.argv[-1])
+        export_champion(json.loads((CHAMPION_DIR / "metadata.json").read_text(encoding="utf-8"))["features"])
+        return
     if "--rollback" in sys.argv:
         rollback()
         return

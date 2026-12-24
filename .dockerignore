@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!model_utils.py
+!serve/
+!results/
+results/*
+!results/champion/
+**/__pycache__
