@@ -1,0 +1,23 @@
+campaign,actors,techniques,share_already_in_profile,rank_jaccard,rank_cosine,rank_idf_cosine,top_match,rank_most_documented
+2015 Ukraine Electric Power Attack,Sandworm Team,17,0.765,22,9,8,BlackByte,7
+2016 Ukraine Electric Power Attack,Sandworm Team,20,0.45,37,25,41,GALLIUM,7
+2022 Ukraine Electric Power Attack,Sandworm Team,10,0.5,38,19,22,Cinnamon Tempest,7
+3CX Supply Chain Attack,AppleJeus,19,0.0,143,153,148,Moonstone Sleet,163
+APT28 Nearest Neighbor Campaign,APT28,17,0.588,27,8,4,Agrius,2
+APT41 DUST,APT41,22,0.455,27,17,8,FIN6,5
+C0011,Transparent Tribe,8,0.75,2,2,9,PROMETHIUM,102
+C0017,APT41,28,0.571,16,10,15,FIN6,5
+C0027,Scattered Spider,27,0.519,2,2,3,LAPSUS$,16
+HomeLand Justice,VOID MANTICORE,25,0.52,21,20,15,Magic Hound,18
+Juicy Mix,OilRig,14,0.643,29,18,13,Stealth Falcon,10
+KV Botnet Activity,Volt Typhoon,17,0.412,63,42,25,BITTER,6
+Leviathan Australian Intrusions,Leviathan,26,0.231,29,35,56,Volt Typhoon,28
+Operation AkaiRyū,MirrorFace,25,0.6,1,1,2,Mustang Panda,38
+Operation Dream Job,Lazarus Group,53,0.547,7,7,16,MirrorFace,3
+Operation Ghost,APT29,8,0.25,62,51,49,Axiom,15
+Outer Space,OilRig,8,0.625,60,25,42,APT16,10
+RedDelta Modified PlugX Infection Chain Operations,Mustang Panda,22,0.727,28,18,14,Molerats,4
+RedPenguin,UNC3886,25,0.52,1,1,1,UNC3886,29
+SPACEHOP Activity,Ke3chang; APT5,4,0.5,53,48,43,FIN4,33
+SolarWinds Compromise,APT29,68,0.324,15,16,4,Storm-0501,15
+Versa Director Zero Day Exploitation,Volt Typhoon,8,0.375,67,47,19,APT42,6
