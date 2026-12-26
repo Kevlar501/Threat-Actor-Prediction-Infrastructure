@@ -276,7 +276,45 @@ To maintain dataset integrity without introducing bias through imputation:
 - **Compute:** CPU only (16 threads, `n_jobs=-1`). The full nested search takes about 70 seconds; NB fits in 0.1s vs 5–6s for RF/LR. A GPU would add cost with no benefit for models of this size.
 - **Tracking:** every model and fold is logged in MLflow (`mlflow.db`); summaries are exported to `results/`.
 
-## 7. Reproducibility
+## 7. Retraining & Inference Service
+
+### Extended data
+ATT&CK v19.2 has 31 campaigns not attributed to any actor. 11 were excluded because they were linked to known actors or shared by several, and 20 were labelled with the rule in Section 4 (drafted with Claude, then reviewed). The most similar campaign–actor pair had a Jaccard similarity of 0.48.
+
+### Results
+Same 5 test folds; campaigns are only ever used for training.
+
+| Metric (mean over 5 folds) | v1: 172 actors | v2: + 20 campaigns |
+|---|---|---|
+| Macro-F1 | 0.528 ± 0.062 | 0.589 ± 0.077 |
+| Accuracy | 0.553 | 0.605 |
+| Recall: Nation-State | 0.576 | 0.612 |
+| Recall: Cybercriminal | 0.397 | 0.489 |
+| Recall: Other/Unknown | 0.658 | 0.708 |
+
+v2 appears better (3 folds up, 1 unchanged, 1 slightly down), but the gain is smaller than the fold-to-fold spread, so it is not conclusive.
+
+### Versioning and deployment
+Both versions are registered in the MLflow Model Registry. The `champion` alias marks the live one, which is exported to `results/champion/` and loaded by the API at startup.
+
+### Scaling
+FastAPI runs in Docker behind Nginx. Each API copy is limited to 0.5 CPU and 512 MB. Averages of two runs:
+
+| Concurrent requests | Requests/s (1 → 3 copies) | Median ms | 95th percentile ms |
+|---|---|---|---|
+| 1 | 295 → 377 | 2.3 → 2.5 | 3.0 → 3.2 |
+| 10 | 355 → 849 | 13 → 7 | 69 → 42 |
+| 50 | 346 → 783 | 120 → 45 | 216 → 187 |
+
+No requests failed. Each copy reached its CPU limit, using about 90 MB of memory.
+
+### Limitations
+- Restarting all copies to change model causes a brief outage.
+- Load tests ran on one PC, with the load generator on the same machine.
+- No authentication or rate limiting; the service only listens on `127.0.0.1`.
+- `mlflow.db` is not committed, so run `retrain.py` to recreate the registry.
+
+## 8. Reproducibility
 
 ### Data, Dependencies and Labeling
 
@@ -293,7 +331,7 @@ To maintain dataset integrity without introducing bias through imputation:
 - See **Quick Start** above.
 
 
-## 8. Limitations & Future Iterations
+## 9. Limitations & Future Iterations
 
 ### Known Limitations
 
