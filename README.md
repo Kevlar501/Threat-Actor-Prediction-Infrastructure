@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-This project builds a machine learning system to predict the **Threat Actor Category** (e.g., Nation-State, Cybercriminal) and, in a future iteration, the **Specific Actor** responsible for a cyber event, based on observed attack techniques.
+This project builds a machine learning system to predict the **Threat Actor Category** (Nation-State, Cybercriminal or Other/Unknown) from observed attack techniques. A secondary task ranks the **specific actors** whose documented techniques are most similar.
 
 - **Data Source:** MITRE ATT&CK STIX Data (Enterprise Domain).
 - **Limitations:** This initial iteration uses a single-source dataset (MITRE ATT&CK). It does **not** incorporate temporal data (time of day/year), specific victim company names, or data exfiltration details. Future iterations will expand to a multi-source design to address these variables.
@@ -46,6 +46,54 @@ python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.
 
 If any script prints `ERROR:`, it has stopped on purpose. Read the message, fix that, and re-run the same step.
 
+### Step 4 – Retrain with extended data
+Adds 20 labelled ATT&CK campaigns (`data/extended/campaign_labels.csv`) to the training folds, compares old and new models on the same test folds, and registers both in the MLflow Model Registry.
+```powershell
+python retrain.py
+```
+✅ You should see a `v1 vs v2` table and `v2 PROMOTED`.
+
+The new version is promoted only if its mean macro-F1 is at least equal to the old one's. Retraining is started manually.
+
+### Step 5 – Run the secondary task (actor matching)
+```powershell
+python profile_match.py
+```
+✅ You should see a results table for `3_techniques`, `5_techniques`, `10_techniques` and `campaigns`.
+
+### Step 6 – Run the inference service
+Needs Docker Desktop, open with its engine running.
+```powershell
+docker compose up -d --build --wait
+```
+Send a prediction:
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/predict -ContentType 'application/json' -Body '{"techniques":["T1566.001","T1059.001","T1486"]}' | ConvertTo-Json
+```
+✅ You should see a category, three probabilities and the model version.
+
+Other addresses: `/health`, `/model-info` and `/docs` (interactive API page).
+
+**Load test with 1 and 3 copies** (results are added to `results/load_test.csv`):
+```powershell
+python serve/load_test.py 1-replica
+docker compose up -d --scale api=3 --wait
+python serve/load_test.py 3-replicas
+```
+
+**Roll back or promote a model** (run Step 4 first, so the registry exists):
+```powershell
+python retrain.py --rollback
+python retrain.py --promote 2
+```
+After either one, restart the service so it loads the change:
+```powershell
+docker compose restart api
+```
+`--rollback` returns to the first model of the latest training run. Each run of `retrain.py` adds two new version numbers, so use the number it prints when promoting.
+
+**Stop the service:** `docker compose down`
+
 ### If something goes wrong
 | Problem | Fix |
 |---|---|
@@ -85,6 +133,18 @@ Threat-Actor-Prediction-Infrastructure/
 ├── train.py                         # 6. Nested CV training of 5 models, MLflow tracking
 ├── model_utils.py                   # Custom pipeline parts (feature filter) used by train.py
 ├── error_analysis.py                # 7. Error analysis of the selected model
+├── retrain.py                       # Retrain with campaigns; register, promote, roll back
+├── profile_match.py                 # Secondary task: actor matching by similarity
+├── Dockerfile                       # Image for the inference API
+├── docker-compose.yml               # API copies behind an Nginx proxy
+├── .dockerignore                    # Limits what goes into the image
+├── serve/                           # Inference service
+│   ├── app.py                       # FastAPI application
+│   ├── requirements.txt             # Versions used in the container
+│   ├── nginx.conf                   # Load balancing
+│   ├── build_technique_map.py       # Creates technique_map.json
+│   ├── technique_map.json           # ATT&CK ID to STIX ID
+│   └── load_test.py                 # Load test
 ├── MODEL_CARD.md                    # Documentation of the selected model
 ├── results/                         # Model outputs (committed)
 │   ├── summary.csv                  # Mean/std metrics per model
@@ -93,10 +153,17 @@ Threat-Actor-Prediction-Infrastructure/
 │   ├── misclassified.csv            # Actors the selected model got wrong
 │   ├── top_coefficients.csv         # Techniques driving each class
 │   ├── final_model.joblib           # Selected model, refitted on all 172 actors
+│   ├── champion/                    # Model and metadata served by the API
+│   ├── retrain_*.csv                # Old vs new model comparison
+│   ├── tier2_*.csv                  # Actor-matching results
+│   ├── load_test.csv                # Load test measurements
+│   ├── screenshots/                 # Deployment and testing evidence
 │   └── *.png                        # Confusion matrices, error-by-technique-count figure
 ├── apply_label_rule.py              # One-off: applied the written labelling rule to flagged labels
 ├── figures/                         # EDA charts (01–05) produced by eda.py
 └── data/
+    ├── extended/
+    │   └── campaign_labels.csv          # 20 campaign labels with reasons (retraining)
     ├── raw/
     │   ├── enterprise-attack-19.2.json  # Pinned v19.2, downloaded by fetch_mitre.py, excluded from Git
     │   └── MANIFEST.md                  # Version, SHA-256 checksum, download date
@@ -134,16 +201,20 @@ Produced by `prepare_dataset.py` from `features.csv`: active actors only, the 4 
 - **Technique Flags:** Binary columns for each MITRE technique, named by its STIX ID (e.g., `attack-pattern--72b74d71-8169-42aa-92e0-e7b04b9f5a08`), indicating presence in an actor's behavioral profile.
 - **Labeling:**
   - **Tier 1 (Coarse):** Single-label classification, trained as 3 classes (Nation-State, Cybercriminal, Other/Unknown).
-  - **Tier 2 (Fine):** Specific-actor prediction. **Under review:** each actor appears in only one row, so it cannot be trained as standard classification. Partial-profile matching and campaign-level records are being assessed.
+  - **Tier 2 (Fine):** Specific-actor matching by similarity search, not a trained classifier, because each actor has only one row.
 
-### Exposure Filtering
+### Secondary Task: Actor Matching (`profile_match.py`)
 
-*Applies to Tier 2 only, which is deferred (see Feature Engineering).*
+Actors are ranked by cosine, Jaccard or IDF-weighted cosine similarity between technique sets. Cosine results:
 
-- **Inclusion Threshold:** Actors with fewer than **4** documented technique relationships are excluded from Tier 2 training to prevent noise.
-- **Tier 2 Confidence Tiers:**
-  - **High-Confidence:** Actors with **≥10** techniques → Single-name prediction.
-  - **Low-Confidence:** Actors with **4–9** techniques → Ranked candidate list (no single-name prediction).
+| Test | Correct first | In top 5 |
+|---|---|---|
+| 3 known techniques | 46% | 83% |
+| 5 known techniques | 72% | 96% |
+| 10 known techniques | 96% | 100% |
+| 22 real campaigns | 9% | 18% |
+
+The first three tests use techniques already in the actor's profile (123 actors with 10 or more), so they measure how distinctive profiles are. The campaign test is the realistic one: listing the most documented actors scores 23% in the top 5, so this method **does not reliably attribute real campaigns**.
 
 ## 4. Data Labeling & Curation
 
@@ -189,7 +260,7 @@ To maintain dataset integrity without introducing bias through imputation:
 
 ## 6. Modelling & Experiments
 
-- **Task:** Tier 1, 3 classes, 172 actors (Tier 2 deferred).
+- **Task:** Tier 1, 3 classes, 172 actors. The secondary task is described in Section 3.
 - **Evaluation:** nested cross-validation. Outer loop = the 5 saved folds in `folds.csv`; test actors are only used for scoring. Inner loop = `GridSearchCV` with 3-fold stratified CV on the training folds, scoring macro-F1.
 
 | Model | Hyperparameters searched | Configs |
@@ -247,6 +318,6 @@ To maintain dataset integrity without introducing bias through imputation:
 ### Future Iterations
 - Cross-check labels against an independent open source (MISP threat-actor galaxy).
 - Linux/macOS Quick Start.
-- Tier 2: count ATT&CK campaign objects; test partial-profile matching.
+- Improve actor matching with campaign, malware and tool data, and allow a "no confident match" answer.
 - Ablation without definitional techniques; an abstain option for low-confidence predictions.
 - Context features (malware/software used, target sectors) to separate actors with similar tradecraft.
