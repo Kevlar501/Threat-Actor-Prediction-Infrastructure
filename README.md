@@ -112,6 +112,10 @@ It shows the files it's about to commit before asking for the message. **Check t
 
 > If you get `running scripts is disabled`, use the same fix as above: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
 
+## System Architecture
+
+![System architecture](figures/architecture.png)
+
 ## 2. Data Storage & Management
 
 ### Directory Structure
