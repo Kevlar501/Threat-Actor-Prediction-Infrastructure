@@ -16,6 +16,7 @@ You need three things installed:
 - **Python 3.10** – check with `python --version`
 - **Git** – check with `git --version`
 - **Git LFS** – check with `git lfs version` (if missing, install from https://git-lfs.com)
+- **Docker Desktop** – only needed for Step 6
 
 ### Step 1 – Get the project
 ```
@@ -104,6 +105,32 @@ docker compose restart api
 
 **Stop the service:** `docker compose down`
 
+### Using it on an incident
+1. Identify the behaviours seen and look up their technique IDs at [attack.mitre.org](https://attack.mitre.org/techniques/enterprise/).
+2. Start the service (Step 6) and wait until it is running.
+3. Send the IDs to the model, using either option below.
+
+**Option A: in your browser**
+1. Open http://127.0.0.1:8080/docs
+2. Click **POST /predict**, then **Try it out**.
+3. Replace the example in the request box with your IDs, in this format:
+
+```json
+{"techniques": ["T1566.001", "T1059.001", "T1486"]}
+```
+
+4. Click **Execute** and read the result under **Response body**.
+
+**Option B: in PowerShell** (change the IDs to yours)
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/predict -ContentType 'application/json' -Body '{"techniques":["T1566.001","T1059.001","T1486"]}' | ConvertTo-Json
+```
+
+**Reading the result:** `prediction` is the most likely category, `probabilities` shows the score for all three, and `unknown` lists any IDs the model did not recognise. The example above returned Cybercriminal at 52%, so treat it as a starting hint and confirm with other evidence.
+
+The service does not read free-text descriptions or name a specific actor.
+
 ### If something goes wrong
 | Problem | Fix |
 |---|---|
@@ -160,6 +187,7 @@ Threat-Actor-Prediction-Infrastructure/
 │   ├── technique_map.json           # ATT&CK ID to STIX ID
 │   └── load_test.py                 # Load test
 ├── MODEL_CARD.md                    # Documentation of the selected model
+├── ARCHITECTURE_EXPLANATION.md      # Plain-language walkthrough of the pipeline
 ├── results/                         # Model outputs (committed)
 │   ├── summary.csv                  # Mean/std metrics per model
 │   ├── fold_results.csv             # Per-fold metrics and best hyperparameters
@@ -174,7 +202,7 @@ Threat-Actor-Prediction-Infrastructure/
 │   ├── screenshots/                 # Deployment and testing evidence
 │   └── *.png                        # Confusion matrices, error-by-technique-count figure
 ├── apply_label_rule.py              # One-off: applied the written labelling rule to flagged labels
-├── figures/                         # EDA charts (01–05) produced by eda.py
+├── figures/                         # EDA charts (01–05) and architecture.png
 └── data/
     ├── extended/
     │   └── campaign_labels.csv          # 20 campaign labels with reasons (retraining)
@@ -270,7 +298,7 @@ To maintain dataset integrity without introducing bias through imputation:
 ### Preprocessing Pipeline
 - Features are binary (0/1), so no scaling or encoding is needed.
 - **Critical Rule:** any feature selection (e.g. a minimum-frequency filter) is fitted inside each training fold within a scikit-learn `Pipeline`, never on the full dataset.
-- The frequency filter is `MinFrequency` in `model_utils.py`; its `min_count` is tuned as a hyperparameter. The selected model's L1 penalty also does feature selection (61–71 of 498 techniques kept per class).
+- The frequency filter is `MinFrequency` in `model_utils.py`; its `min_count` is tuned as a hyperparameter. The v1 model's L1 penalty also does feature selection (61–71 of 498 techniques kept per class). The served v2 model uses L2 and keeps all 385 that pass the frequency filter.
 
 ## 6. Modelling & Experiments
 
@@ -286,7 +314,7 @@ To maintain dataset integrity without introducing bias through imputation:
 | Bernoulli naive Bayes | alpha 0.01–1.0; min_count 1/2/3/5 | 16 |
 
 - **Results (macro-F1, mean ± std over 5 outer folds):** RF 0.543 ± 0.070, LR 0.528 ± 0.062, NB 0.524 ± 0.075, count baseline 0.394 ± 0.072, majority 0.221 ± 0.002.
-- **Selection rule (one-standard-error):** among models within one std of the best, choose the most interpretable. RF, LR and NB were all within one std, so **logistic regression** (L1, C=10) was selected for its per-class coefficients. See `MODEL_CARD.md`.
+- **Selection rule (one-standard-error):** among models within one std of the best, choose the most interpretable. RF, LR and NB were all within one std, so **logistic regression** (L1, C=10) was selected for its per-class coefficients. See `MODEL_CARD.md`. This rule was adopted after the first run showed a tie, not fixed in advance.
 - **Compute:** CPU only (16 threads, `n_jobs=-1`). The full nested search takes about 70 seconds; NB fits in 0.1s vs 5–6s for RF/LR. A GPU would add cost with no benefit for models of this size.
 - **Tracking:** every model and fold is logged in MLflow (`mlflow.db`); summaries are exported to `results/`.
 
@@ -355,13 +383,13 @@ No requests failed. Each copy reached its CPU limit, using about 90 MB of memory
 
 - **Source Attribution Bias:** MITRE's group descriptions cite mainly US government advisories and Western commercial vendors, which have political and commercial incentives to frame adversaries as state-linked. "Stated" therefore means "stated by these sources", not independently confirmed.
 
-- **Exposure Bias in Actor Coverage:** An actor's number of documented technique relationships correlates with media and vendor attention rather than operational capability. Well-reported groups are over-represented in training data; newer, less-publicized, or less-successful actors may be under-represented or excluded entirely (actors with no documented techniques are dropped). Model accuracy reflects this: 0.74 for actors with 30+ documented techniques vs 0.42–0.46 for those with 4–29.
+- **Exposure Bias in Actor Coverage:** An actor's number of documented technique relationships correlates with media and vendor attention rather than operational capability. Well-reported groups are over-represented in training data; newer, less-publicized, or less-successful actors may be under-represented or excluded entirely (actors with no documented techniques are dropped). Model accuracy reflects this (v1): 0.74 for actors with 30+ documented techniques vs 0.42–0.46 for those with 4–29.
 
 - **Class Imbalance in Coarse Categories:** Nation-State makes up 49% of the modelling table (85 of 172). Hacktivist (2 actors) was consolidated into Other/Unknown because it was too small for 5-fold stratification. Macro-F1 and per-class precision/recall are used instead of accuracy, with a majority-class baseline (49.4% accuracy) as the minimum to beat.
 
 - **Label–Feature Overlap:** some top Cybercriminal techniques (Financial Theft, Data Encrypted for Impact) nearly restate the labelling rule, so part of the model's skill reflects the label definition rather than independent behaviour.
 
-- **Other/Unknown as a Sink Class:** it is predicted 73 times for 44 true members (28 Nation-State and 16 Cybercriminal actors leak into it), because "unknown" is a catch-all, not a coherent behaviour.
+- **Other/Unknown as a Sink Class:** v1 predicts it 73 times for 44 true members (28 Nation-State and 16 Cybercriminal actors leak into it), because "unknown" is a catch-all, not a coherent behaviour.
 
 - **Motive vs Behaviour:** well-documented errors sit on the motive/sponsor boundary (e.g. Wizard Spider predicted Nation-State, Contagious Interview predicted Cybercriminal, RedCurl predicted Nation-State). Labels encode *who and why*; techniques encode *how*.
 
