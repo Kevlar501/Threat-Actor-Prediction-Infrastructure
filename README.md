@@ -24,8 +24,18 @@ git lfs install; git clone https://github.com/Kevlar501/Threat-Actor-Prediction-
 ✅ You should see the files download, then your prompt ends in `Threat-Actor-Prediction-Infrastructure>`.
 
 ### Step 2 – Set up Python (creates a private environment for this project)
-```
+**Requires Python 3.10** (developed on 3.10.6). The pinned libraries will not all install on 3.9.
+
+Check your version with `python --version`. If it shows 3.10, run:
+
+```powershell
 python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
+```
+
+If it shows another version, install [Python 3.10](https://www.python.org/downloads/release/python-31011/) and run this instead (it uses the default per-user install path):
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python310\python.exe" -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
 ```
 ✅ Your prompt now starts with `(.venv)` and the install finishes without red errors.
 
