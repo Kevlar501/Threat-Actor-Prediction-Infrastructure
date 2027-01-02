@@ -7,6 +7,35 @@ This project builds a machine learning system to predict the **Threat Actor Cate
 - **Data Source:** MITRE ATT&CK STIX Data (Enterprise Domain).
 - **Limitations:** This initial iteration uses a single-source dataset (MITRE ATT&CK). It does **not** incorporate temporal data (time of day/year), specific victim company names, or data exfiltration details. Future iterations will expand to a multi-source design to address these variables.
 
+## Roadmap: Improving Accuracy
+The served model is correct about 60% of the time in cross-validation. I intend to improve this mainly by adding more data. The aim for the next version is at least 80%, which is a target, not a prediction: techniques show *how* an actor operates, while the labels describe *who* and *why*.
+
+### Add tools and malware as features
+ATT&CK already links groups and campaigns to software (`malware` and `tool` objects, via `uses` relationships).
+- Add one yes/no column per tool or malware family, beside the technique columns.
+- Apply the minimum-frequency filter inside each training fold, as most software is rare.
+- Compare techniques only, software only, and both, on the same test data.
+- Watch for shortcuts: software unique to one actor identifies the actor, not the category.
+
+### Add more labelled examples
+An initial goal is 500 or more examples (a planning figure, not a proven threshold).
+
+| Source | What it could add | Limit |
+|---|---|---|
+| [CISA advisories](https://www.cisa.gov/news-events/cybersecurity-advisories) | Attributed activity with ATT&CK technique mappings | Needs extraction and de-duplication |
+| [CTI-HAL](https://arxiv.org/abs/2504.05866) | 81 reports hand-mapped to techniques | Actor and category still need checking |
+| [STIX 2.1 report dataset](https://arxiv.org/abs/2607.23312) | 150 reports with ATT&CK mappings | Check availability, licence and overlap |
+| ATT&CK campaigns (new releases) | More incident-level examples | Grows slowly |
+
+### Check and enrich labels
+[MISP threat-actor galaxy](https://github.com/MISP/misp-galaxy), [ETDA Threat Group Cards](https://apt.etda.or.th/) and [Malpedia](https://malpedia.caad.fkie.fraunhofer.de/actors) can help check labels, match aliases and add context. They are mainly actor directories, so they do not by themselves add technique-labelled examples. They also draw on each other and on ATT&CK, so agreement is not independent proof.
+
+### Rules for adding data
+- Check each source's licence or terms first and list it in `LICENSE`.
+- Remove duplicate reports and merge actor aliases.
+- Keep all examples from one actor or campaign in the same fold.
+- Keep a final hold-out set that is used once.
+
 ## Quick Start (Windows PowerShell)
 
 Copy each command one line at a time. After each step, check you see the "✅ You should see" line before moving on.
@@ -401,3 +430,7 @@ No requests failed. Each copy reached its CPU limit, using about 90 MB of memory
 - Improve actor matching with campaign, malware and tool data, and allow a "no confident match" answer.
 - Ablation without definitional techniques; an abstain option for low-confidence predictions.
 - Context features (malware/software used, target sectors) to separate actors with similar tradecraft.
+- Increase accuracy mainly through more data (see **Roadmap: Improving Accuracy**).
+- Add tool and malware features, and compare them with techniques alone.
+- Try gradient boosting once the data has improved.
+- Allow the model to abstain, and report both accuracy and how often it answers.
